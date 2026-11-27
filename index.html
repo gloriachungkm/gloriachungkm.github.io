@@ -3,278 +3,646 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gloria Kit-Man Chung — Bilingual AI Learning & Leadership Development Consultant</title>
+  <title>Gloria Kit-Man Chung — Bilingual AI Learning &amp; Leadership Consultant</title>
   <style>
     :root {
-      --primary: #1b365d;
-      --accent: #0f766e;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
+      --navy: #14284b;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --bg: #f4f7fa;
+      --surface: #ffffff;
       --text: #1e293b;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --tag-bg: #e6f4f1;
+      --muted: #526071;
+      --line: #e2e8f0;
+      --shadow: 0 8px 24px rgba(20, 40, 75, 0.06);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-    .container { max-width: 880px; margin: 0 auto; padding: 48px 24px 64px; }
-    header {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      margin-bottom: 36px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
     }
-    h1 { font-size: 2.1rem; color: var(--primary); line-height: 1.25; }
-    .headline { font-size: 1.15rem; font-weight: 600; color: var(--accent); margin-top: 8px; }
-    .location-bar { font-size: 0.95rem; color: var(--muted); margin: 10px 0 18px; }
-    .summary { font-size: 1rem; color: var(--text); margin-bottom: 22px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f4fbfa 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+
+    .top-banner {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      display: block;
+      background: var(--navy);
+    }
+
+    .hero-body {
+      padding: 32px 36px 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .selfie {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid var(--surface);
+      box-shadow: 0 6px 18px rgba(20, 40, 75, 0.16);
+      background: #dbeafe;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .meta-line {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .btn {
       display: inline-block;
-      background: var(--primary);
+      background: var(--navy);
       color: #ffffff;
       padding: 10px 18px;
-      border-radius: 6px;
+      border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn:hover { opacity: 0.92; }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-teal { background: var(--teal); }
     .btn-outline {
-      background: transparent;
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
     }
-    section { margin-bottom: 36px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(20, 40, 75, 0.03);
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    section { margin-bottom: 44px; scroll-margin-top: 20px; }
+
+    .section-head { margin-bottom: 18px; }
+
     h2 {
-      font-size: 1.35rem;
-      color: var(--primary);
-      margin-bottom: 14px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--border);
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 4px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(20, 40, 75, 0.04);
+      margin-bottom: 16px;
     }
-    .grid .card { margin-bottom: 0; }
-    .card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 6px; }
-    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
-    ul { padding-left: 18px; }
-    li { margin-bottom: 6px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      background: var(--tag-bg);
-      color: var(--accent);
-      padding: 6px 12px;
-      border-radius: 999px;
+
+    .grid-3 .card,
+    .grid-2 .card { margin-bottom: 0; }
+
+    .card-body { padding: 22px 24px; }
+
+    .service-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .service-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .service-title h3 { margin-bottom: 0; }
+
+    .role-meta {
       font-size: 0.88rem;
       font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 8px;
     }
-    .pub-item { margin-bottom: 10px; font-size: 0.95rem; }
+
+    ul { padding-left: 18px; }
+    li { margin-bottom: 6px; }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .cta-banner {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cta-banner h2 { color: #ffffff; margin-bottom: 6px; }
+    .cta-banner p { color: #cbd5e1; max-width: 560px; }
+    .cta-banner .btn-teal { background: #14b8a6; color: #062826; }
+
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
       margin-top: 48px;
       padding-top: 20px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
     }
-    footer a { color: var(--primary); text-decoration: none; }
-    @media (max-width: 600px) {
-      header { padding: 24px; }
-      h1 { font-size: 1.7rem; }
+
+    footer a { color: var(--navy); text-decoration: none; font-weight: 500; }
+
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .selfie { margin: 0 auto; }
+      .cta-row { justify-content: center; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .hero-body { padding: 24px 20px; }
+      h1 { font-size: 1.75rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Gloria Kit-Man Chung</h1>
-      <div class="headline">Bilingual AI Learning &amp; Leadership Development Consultant | Senior Learning Designer</div>
-      <div class="location-bar">London, UK &amp; Hong Kong (Versa Works Company) &bull; Serving UK &amp; Hong Kong Organisations &bull; English, Cantonese &amp; Mandarin</div>
-      <p class="summary">
-        I help organisations and education providers build practical AI skills and stronger learning cultures. Combining 20+ years of instructional design, technology-enhanced learning (TEL), and adult training with hands-on fluency in AI tools, I bridge the gap between AI adoption and confident, everyday practice—remotely or in person across London and Hong Kong.
-      </p>
-      <div class="actions">
-        <a class="btn" href="mailto:km_chung@hotmail.com">Get in Touch</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/gloria-chungkm" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
-        <a class="btn btn-outline" href="tel:+447474570575">+44 7474 570575</a>
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="#">Gloria Kit-Man Chung</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img src="banner.jpg" alt="Better Learning, Smarter Content, Real World Impact — Gloria Kit-Man Chung" class="top-banner" />
+      <div class="hero-body">
+        <div class="hero-grid">
+          <img src="selfie.jpg" alt="Gloria Kit-Man Chung" class="selfie" />
+          <div>
+            <span class="eyebrow">UK &amp; Hong Kong &bull; Bilingual EN / 粵語 / 普通話</span>
+            <h1>Gloria Kit-Man Chung</h1>
+            <div class="subtitle">Bilingual AI Learning &amp; Leadership Consultant &bull; Senior Learning Designer</div>
+            <div class="meta-line">Versa Works Company &bull; London &amp; Hong Kong &bull; Remote &amp; In-Person</div>
+            <p class="lead">
+              I help organisations and education providers turn AI and digital learning into confident, everyday practice. Combining 20+ years of instructional design, TEL leadership, and adult training with hands-on AI fluency, I deliver practical programmes in English, Cantonese, and Mandarin.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-teal" href="mailto:gloria.chungkm@gmail.com?subject=Discovery%20Call%20%E2%80%94%20AI%20%26%20Learning%20Consulting">Book a Discovery Call</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/gloria-chungkm" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
-    <section>
-      <h2>Services Provided</h2>
-      <div class="grid">
+    <div class="stats" aria-label="Key track record highlights">
+      <div class="stat-card">
+        <div class="stat-num">20+ yrs</div>
+        <div class="stat-label">Instructional design &amp; adult training</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3,000+</div>
+        <div class="stat-label">Educators supported across 45+ programmes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">14+ MOOCs</div>
+        <div class="stat-label">Reaching 5,000+ learners</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4.5 / 5+</div>
+        <div class="stat-label">Consistent training &amp; webinar ratings</div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="section-head">
+        <h2>Services &amp; Training Programmes</h2>
+        <p class="section-desc">Scoped workshops, learning design sprints, and coaching tailored to L&amp;D teams, educators, and leaders.</p>
+      </div>
+
+      <div class="grid-3">
         <div class="card">
-          <h3>AI Fluency Workshops</h3>
-          <p>Practical workshops for L&amp;D teams, trainers, and educators covering prompt engineering, safe and effective use of Gemini, Claude, and ChatGPT, and embedding AI into daily workflows.</p>
+          <div class="card-body">
+            <div class="service-title">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </span>
+              <h3>Digital Learning Design &amp; Strategy</h3>
+            </div>
+            <p>
+              <strong>AI-Enabled Learning Design:</strong> Faster, high-quality course design, scripts, assessments, and bilingual (English/Chinese) learning materials with human review built in.
+            </p>
+            <p style="margin-top: 10px;">
+              <strong>Digital Learning Strategy &amp; Build:</strong> Technology Enhanced Learning roadmaps, Moodle, MS Teams, Learn365, Zensai, Perform365, and Panopto setup, MOOCs, and practical online teaching toolkits.
+            </p>
+          </div>
         </div>
+
         <div class="card">
-          <h3>AI-Enabled Learning Design</h3>
-          <p>Faster, high-quality course design, scripts, assessments, and bilingual (English/Chinese) learning materials with human review built in.</p>
+          <div class="card-body">
+            <div class="service-title">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4"></path>
+                  <path d="m16.2 7.8 2.9-2.9"></path>
+                  <path d="M18 12h4"></path>
+                  <path d="m16.2 16.2 2.9 2.9"></path>
+                  <path d="M12 18v4"></path>
+                  <path d="m4.9 19.1 2.9-2.9"></path>
+                  <path d="M2 12h4"></path>
+                  <path d="m4.9 4.9 2.9 2.9"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+              <h3>AI Fluency Workshops</h3>
+            </div>
+            <p>Hands-on sessions for L&amp;D teams, trainers, and educators on prompt engineering, safe use of Gemini, Claude, and ChatGPT, and embedding AI into daily work.</p>
+          </div>
         </div>
+
         <div class="card">
-          <h3>Digital Learning Strategy &amp; Build</h3>
-          <p>TEL roadmaps, Moodle, MS Teams, and Panopto setup, Mini-MOOCs, and online teaching toolkits tailored to institutional and corporate needs.</p>
-        </div>
-        <div class="card">
-          <h3>Leadership Coaching &amp; Team Development</h3>
-          <p>One-to-one coaching and DISC-based workshops for managers, leaders, and educators.</p>
-        </div>
-        <div class="card">
-          <h3>Train-the-Trainer Programmes</h3>
-          <p>Designing and delivering in-person or online programmes that build internal facilitation and instructional capability.</p>
-        </div>
-        <div class="card">
-          <h3>Bilingual Content &amp; Event Facilitation</h3>
-          <p>English/Chinese scripts, localisation, voice-led learning materials, and experienced MC or webinar hosting for conferences and events.</p>
+          <div class="card-body">
+            <div class="service-title">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <h3>Leadership Coaching, Train-the-Trainer &amp; Hosting</h3>
+            </div>
+            <p>1-to-1 coaching, DISC-based team workshops, Registered Corporate Coaching, Train-the-Trainer programmes, bilingual scripts/localisation, and conference MC or webinar hosting.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Key Impact &amp; Experience</h2>
-      <div class="card">
-        <h3>Highlights Across Vocational Education, Higher Ed &amp; Consultancy</h3>
-        <ul>
-          <li>Led a Digital Learning &amp; Teaching roadmap across 9 disciplines and 45+ programmes at Hong Kong's largest vocational education provider, supporting 3,000+ educators.</li>
-          <li>Built 14+ Mini-MOOCs (Moodle + Panopto) reaching 5,000+ learners and launched an institution-wide Online Teaching Pack within weeks of COVID-19 closures.</li>
-          <li>Delivered 30+ webinars and teacher-training programmes consistently rated 4.5/5 or above; trained delegates from China's Ministry of Education and World Bank-funded TVET projects.</li>
-          <li>Shared digital learning practice with the EU's CEDEFOP and presented at international conferences in Finland, Japan, Taiwan, and Hong Kong.</li>
-          <li>Publish practical AI-in-education guidance on LinkedIn (11,800+ impressions in 2025, up 8,400%+ year on year).</li>
-        </ul>
+    <section id="experience">
+      <div class="section-head">
+        <h2>Experience &amp; Proof of Impact</h2>
+        <p class="section-desc">Vocational and higher education transformation, curriculum development, residential care learning, and AI advisory.</p>
       </div>
 
       <div class="card">
-        <h3>AI in Education Content Creator — Versa Works Company</h3>
-        <div class="meta">Aug 2025 – Present &bull; London &amp; Hong Kong</div>
-        <p>Publish practical guidance on AI tools, prompt engineering, and AI adoption for educators and learning professionals, translating new AI model releases into actionable classroom and L&amp;D practice.</p>
-      </div>
-
-      <div class="card">
-        <h3>Exchange Tour Leader (Short-Term Contract) — Kent College Pembury</h3>
-        <div class="meta">25 Jun – 3 Jul 2026 &bull; UK</div>
-        <p>Served as local teaching guide for a nine-day UK study tour for a Hong Kong secondary school, leading daily one-hour interactive debriefing sessions and supporting outings across central London, Leeds Castle, and Tunbridge Wells.</p>
-      </div>
-
-      <div class="card">
-        <h3>Cantonese &amp; Mandarin Language Instructor — Self-Employed</h3>
-        <div class="meta">Feb 2023 – Present &bull; UK</div>
-        <p>Teach Cantonese and Mandarin to non-native adult and school learners, specialising in A-Level preparation and in-service professional development with tailored UK-context materials.</p>
-      </div>
-
-      <div class="card">
-        <h3>Digital Content Lead — Denote Life Technology Limited</h3>
-        <div class="meta">Sep 2022 – Oct 2024</div>
-        <p>Led storyline design, scripting, editorial quality, and content strategy for digital learning products, including developing an educational board game from needs analysis through publication.</p>
-      </div>
-
-      <div class="card">
-        <h3>Senior Project Officer &amp; Education Development Officer — Vocational Training Council (VTC)</h3>
-        <div class="meta">2009 – 2022 &bull; Hong Kong</div>
-        <p>Led policy and implementation of the Digital Learning &amp; Teaching roadmap across 9 disciplines and 45+ programmes; authored the <em>Guidebook of Online Teaching</em>; supported 16+ VR/AR exemplar projects; chaired TEL governance committees; led curriculum and accreditation support (QF Levels 2–4); and coordinated the Distinguished Lecture Series hosting 15+ international scholars.</p>
-      </div>
-
-      <div class="card">
-        <h3>Earlier Career — Editor &amp; Education Resource Developer</h3>
-        <div class="meta">2001 – 2009 &bull; VTC, Pearson Education, New Asia Publishing, Hong Kong Baptist University</div>
-        <p>Authored and edited textbooks, teaching packages, and e-learning resources aligned to the Hong Kong curriculum, managed publication projects, and tutored undergraduate Cantonese (2009), alongside earlier commercial translation and copywriting (1999–2008).</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Qualifications &amp; Certifications</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Academic Qualifications</h3>
+        <div class="card-body">
+          <h3>Selected Impact Highlights</h3>
           <ul>
-            <li><strong>MA Chinese Linguistics</strong> (Distinction, with scholarships), The Hong Kong Polytechnic University (2006)</li>
-            <li><strong>Graduate Diploma in Adult Education and Training</strong>, The University of Hong Kong (SPACE) (2009)</li>
-            <li><strong>BA Translation and Chinese</strong> (Second Class Honours), The Hong Kong Polytechnic University (2001)</li>
+            <li>Led a Digital Learning &amp; Teaching roadmap across 9 disciplines and 45+ programmes at Hong Kong's largest vocational education provider, supporting 3,000+ educators.</li>
+            <li>Built 14+ Mini-MOOCs (Moodle + Panopto) reaching 5,000+ learners and launched an institution-wide Online Teaching Pack within weeks of COVID-19 closures.</li>
+            <li>Delivered 30+ webinars and teacher-training programmes rated 4.5/5 or above; trained delegates from China's Ministry of Education and World Bank-funded projects.</li>
+            <li>Shared TEL practice with the EU's CEDEFOP and presented at international conferences in Finland, Japan, Taiwan, and Hong Kong.</li>
+            <li>Grew AI-in-education LinkedIn guidance to 11,800+ impressions in 2025 (up 8,400%+ year on year).</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Certifications &amp; Credentials</h3>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Digital Learning &amp; AI Content Specialist (Contractor) — Evoke Care Group, Croydon</h3>
+          <div class="role-meta">Oct 2026 – Present &bull; Croydon, UK</div>
           <ul>
-            <li><strong>AI Fluency for Educators</strong> — Anthropic (Mar 2026)</li>
-            <li><strong>Gemini Certified Educator</strong> — Google for Education (Sep 2025)</li>
-            <li><strong>Blended Learning Essentials</strong> — University of Leeds &amp; UCL Institute of Education (2019)</li>
-            <li><strong>Assessment and Moderation Training</strong> — Skills International (2019)</li>
-            <li><strong>Senior Fellowship of Advance HE (SFHEA)</strong> — Preparation course completed (2019)</li>
-            <li><strong>DISC Certified Behavioural Consultant</strong> (2016); <strong>Registered Corporate Coach</strong> (2011); <strong>National Corporate Trainer</strong>, NVQ2 equivalent (2011)</li>
+            <li>Design and develop digital learning for residential childcare staff (Residential Support Workers, Team Leaders, Managers): induction, mandatory training, role-specific learning pathways, and competency-based progression frameworks, aligned to Ofsted expectations and the Children’s Homes Regulations.</li>
+            <li>Build interactive SCORM e-learning modules (Articulate Storyline), scenario-based activities, knowledge checks, quizzes and assessments, plus workbooks, job aids, and visual assets that are accessible to diverse learners.</li>
+            <li>Administer the Learn365/Zensai learning platform: course catalogues, training plans, learner pathways, enrolments, reporting, and certification; monitor training compliance and learner progress.</li>
+            <li>Develop AI-assisted content creation processes for e-learning, assessments, and learning resources; explore automation for reporting and knowledge management; promote responsible, ethical use of AI.</li>
+            <li>Review programmes against regulatory and organisational requirements and maintain training records and audit evidence to support inspection readiness.</li>
+            <li>Work with operational leaders, managers, and subject matter experts to translate complex care practice into practical learning, and guide colleagues on digital learning systems and AI tools.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>AI in Education Content Creator — Versa Works Company</h3>
+          <div class="role-meta">Aug 2025 – Present &bull; London &amp; Hong Kong</div>
+          <p>Publish practical guidance on AI tools, prompt engineering, and adoption strategies for educators and L&amp;D professionals, translating model updates into classroom and workplace practice.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Exchange Tour Leader (Short-Term Contract) — Kent College Pembury</h3>
+          <div class="role-meta">25 Jun – 3 Jul 2026 &bull; UK</div>
+          <p>Served as local teaching guide for a nine-day UK study tour for a Hong Kong secondary school, leading daily one-hour interactive reflection sessions and supporting visits across central London, Leeds Castle, and Tunbridge Wells.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Digital Content Lead — Denote Life Technology Limited</h3>
+          <div class="role-meta">Sep 2022 – Oct 2024</div>
+          <p>Led storyline design, scripting, editorial quality, and content strategy for digital learning products, taking an educational board game from needs analysis through publication.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Senior Project Officer &amp; Education Development Officer — Vocational Training Council (VTC)</h3>
+          <div class="role-meta">2009 – 2022 &bull; Hong Kong</div>
+          <p>Led policy and implementation of the Digital Learning &amp; Teaching roadmap across 9 disciplines and 45+ programmes; authored the <em>Guidebook of Online Teaching</em>; supported 16+ VR/AR exemplar projects; chaired TEL governance committees; led QF Levels 2–4 curriculum and accreditation work; and coordinated the Distinguished Lecture Series (15+ international scholars).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3>Earlier Career — Editor &amp; Education Resource Developer</h3>
+          <div class="role-meta">2001 – 2009 &bull; VTC, Pearson Education, New Asia Publishing, HKBU</div>
+          <p>Developed textbooks, teaching packages, and e-learning materials for the Hong Kong curriculum, managed publication projects, tutored undergraduate Cantonese (2009), and worked in commercial translation and copywriting (1999–2008).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="section-head">
+        <h2>Qualifications, Certifications &amp; Publications</h2>
+        <p class="section-desc">Academic training, AI and coaching credentials, and conference publications.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-body">
+            <h3>Education</h3>
+            <ul>
+              <li><strong>MA Chinese Linguistics</strong> (Distinction, with scholarships), The Hong Kong Polytechnic University (2006)</li>
+              <li><strong>Graduate Diploma in Adult Education and Training</strong>, The University of Hong Kong (SPACE) (2009)</li>
+              <li><strong>BA Translation and Chinese</strong> (Second Class Honours), The Hong Kong Polytechnic University (2001)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3>Certifications &amp; Credentials</h3>
+            <ul>
+              <li><strong>AI Fluency for Educators</strong> — Anthropic (Mar 2026)</li>
+              <li><strong>Gemini Certified Educator</strong> — Google for Education (Sep 2025)</li>
+              <li><strong>Blended Learning Essentials</strong> — University of Leeds &amp; UCL IOE (2019)</li>
+              <li><strong>Assessment and Moderation Training</strong> — Skills International (2019)</li>
+              <li><strong>SFHEA Preparation Course</strong> completed (2019)</li>
+              <li><strong>DISC Certified Behavioural Consultant</strong> (2016); <strong>Registered Corporate Coach</strong> (2011); <strong>National Corporate Trainer</strong>, NVQ2 equivalent (2011)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <div class="card-body">
+          <h3>Selected Publications</h3>
+          <ul>
+            <li>Chung, G. (2021). <em>New Challenges from Teachers' Perspectives in VPET During Pandemic.</em> 14th International Symposium on Advances in Technology Education, Finland.</li>
+            <li>Chung, G. (2019). <em>Implementation of MOOC to Facilitate Learning and Teaching in VPET.</em> International Conference on Learning and Teaching in Higher Education, Hong Kong.</li>
+            <li><em>Additional conference papers on gamification and vocational teacher training (2012–2018) available on request.</em></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Skills, Tools &amp; Languages</h2>
-      <div class="card">
-        <h3>Learning Design &amp; Leadership</h3>
-        <div class="tags">
-          <span class="tag">Instructional Design</span>
-          <span class="tag">Blended &amp; Online Learning</span>
-          <span class="tag">Mini-MOOCs</span>
-          <span class="tag">Assessment Design</span>
-          <span class="tag">Curriculum Alignment</span>
-          <span class="tag">Gamification</span>
-          <span class="tag">Strategic TEL Planning</span>
-          <span class="tag">Project &amp; Budget Management</span>
-          <span class="tag">Quality Assurance</span>
-          <span class="tag">Stakeholder Engagement</span>
-        </div>
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skills, Tools &amp; Languages</h2>
       </div>
+
       <div class="card">
-        <h3>AI &amp; EdTech Tools</h3>
-        <div class="tags">
-          <span class="tag">Gemini</span>
-          <span class="tag">Claude</span>
-          <span class="tag">ChatGPT</span>
-          <span class="tag">Moodle</span>
-          <span class="tag">MS Teams</span>
-          <span class="tag">Panopto</span>
-          <span class="tag">Kahoot</span>
-          <span class="tag">Padlet</span>
-          <span class="tag">Quizlet</span>
-          <span class="tag">Canva</span>
-          <span class="tag">Synthesia</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Languages</h3>
-        <div class="tags">
-          <span class="tag">English (Proficient)</span>
-          <span class="tag">Cantonese (Native)</span>
-          <span class="tag">Mandarin (Proficient)</span>
+        <div class="card-body">
+          <h3>Learning Design &amp; Leadership</h3>
+          <div class="pill-group">
+            <span class="pill">Instructional Design</span>
+            <span class="pill">Blended &amp; Online Learning</span>
+            <span class="pill">Mini-MOOCs</span>
+            <span class="pill">Assessment Design</span>
+            <span class="pill">Curriculum Alignment</span>
+            <span class="pill">Gamification</span>
+            <span class="pill">TEL Roadmaps</span>
+            <span class="pill">Project &amp; Budget Management</span>
+            <span class="pill">Quality Assurance</span>
+            <span class="pill">Stakeholder Engagement</span>
+          </div>
+
+          <h3 style="margin-top: 18px;">AI &amp; EdTech Tools</h3>
+          <div class="pill-group">
+            <span class="pill">Gemini</span>
+            <span class="pill">Claude</span>
+            <span class="pill">ChatGPT</span>
+            <span class="pill">Articulate Storyline</span>
+            <span class="pill">Learn365</span>
+            <span class="pill">Zensai</span>
+            <span class="pill">Perform365</span>
+            <span class="pill">Moodle</span>
+            <span class="pill">MS Teams</span>
+            <span class="pill">Panopto</span>
+            <span class="pill">Kahoot</span>
+            <span class="pill">Padlet</span>
+            <span class="pill">Quizlet</span>
+            <span class="pill">Canva</span>
+            <span class="pill">Synthesia</span>
+          </div>
+
+          <h3 style="margin-top: 18px;">Languages</h3>
+          <div class="pill-group">
+            <span class="pill">English (Proficient)</span>
+            <span class="pill">Cantonese (Native)</span>
+            <span class="pill">Mandarin (Proficient)</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Selected Publications</h2>
-      <div class="card">
-        <p class="pub-item">Chung, G. (2021). <em>New Challenges from Teachers' Perspectives in VPET During Pandemic.</em> 14th International Symposium on Advances in Technology Education, Finland.</p>
-        <p class="pub-item">Chung, G. (2019). <em>Implementation of MOOC to Facilitate Learning and Teaching in VPET.</em> International Conference on Learning and Teaching in Higher Education, Hong Kong.</p>
-        <p class="pub-item"><em>Additional conference papers on gamification and vocational teacher training (2012–2018) available on request.</em></p>
+    <section id="contact">
+      <div class="cta-banner">
+        <div>
+          <h2>Planning an AI or learning initiative?</h2>
+          <p>Available for workshops, learning design projects, train-the-trainer sessions, and leadership coaching across the UK and Hong Kong.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-teal" href="mailto:gloria.chungkm@gmail.com">gloria.chungkm@gmail.com</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/gloria-chungkm" target="_blank" rel="noopener noreferrer">Message on LinkedIn</a>
+        </div>
       </div>
     </section>
 
     <footer>
-      <p>Gloria Kit-Man Chung &bull; <a href="mailto:km_chung@hotmail.com">km_chung@hotmail.com</a> &bull; <a href="https://www.linkedin.com/in/gloria-chungkm" target="_blank" rel="noopener noreferrer">linkedin.com/in/gloria-chungkm</a></p>
-      <p>Available for workshops, learning design projects, coaching, and discovery calls</p>
+      <p>Gloria Kit-Man Chung &bull; Versa Works Company &bull; <a href="mailto:gloria.chungkm@gmail.com">gloria.chungkm@gmail.com</a> &bull; <a href="https://www.linkedin.com/in/gloria-chungkm" target="_blank" rel="noopener noreferrer">linkedin.com/in/gloria-chungkm</a></p>
     </footer>
   </div>
 </body>
