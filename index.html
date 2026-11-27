@@ -204,7 +204,35 @@
 
     section { margin-bottom: 44px; scroll-margin-top: 20px; }
 
-    .section-head { margin-bottom: 18px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-btn:hover {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal);
+    }
 
     h2 {
       font-size: 1.45rem;
@@ -270,15 +298,55 @@
 
     .service-title h3 { margin-bottom: 0; }
 
-    .role-meta {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--teal);
-      margin-bottom: 8px;
+    .role-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    ul { padding-left: 18px; }
-    li { margin-bottom: 6px; }
+    .role-header h3 { margin-bottom: 0; }
+
+    .role-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .exp-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .exp-list li:last-child { margin-bottom: 0; }
+
+    .exp-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .exp-label {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    ul.clean-list { padding-left: 18px; }
+    ul.clean-list li { margin-bottom: 6px; }
 
     .pill-group {
       display: flex;
@@ -311,6 +379,11 @@
     .cta-banner h2 { color: #ffffff; margin-bottom: 6px; }
     .cta-banner p { color: #cbd5e1; max-width: 560px; }
     .cta-banner .btn-teal { background: #14b8a6; color: #062826; }
+    .cta-banner .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
 
     footer {
       text-align: center;
@@ -336,10 +409,10 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
   <div class="container">
     <nav aria-label="Primary navigation">
-      <a class="brand" href="#">Gloria Kit-Man Chung</a>
+      <a class="brand" href="#top">Gloria Kit-Man Chung</a>
       <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#experience">Experience</a>
@@ -350,7 +423,7 @@
     </nav>
 
     <header class="hero">
-      <img src="banner.jpg" alt="Better Learning, Smarter Content, Real World Impact — Gloria Kit-Man Chung" class="top-banner" />
+      <img src="banner.jpg" alt="Better Learning, Smarter Content, Real World Impact — Versa Works" class="top-banner" />
       <div class="hero-body">
         <div class="hero-grid">
           <img src="selfie.jpg" alt="Gloria Kit-Man Chung" class="selfie" />
@@ -392,8 +465,11 @@
 
     <section id="services">
       <div class="section-head">
-        <h2>Services &amp; Training Programmes</h2>
-        <p class="section-desc">Scoped workshops, learning design sprints, and coaching tailored to L&amp;D teams, educators, and leaders.</p>
+        <div>
+          <h2>Services &amp; Training Programmes</h2>
+          <p class="section-desc">Scoped workshops, learning design sprints, and coaching tailored to L&amp;D teams, educators, and leaders.</p>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
       </div>
 
       <div class="grid-3">
@@ -460,90 +536,120 @@
 
     <section id="experience">
       <div class="section-head">
-        <h2>Experience &amp; Proof of Impact</h2>
-        <p class="section-desc">Vocational and higher education transformation, curriculum development, residential care learning, and AI advisory.</p>
+        <div>
+          <h2>Experience &amp; Proof of Impact</h2>
+          <p class="section-desc">Key career milestones across digital learning strategy, AI adoption, residential care L&amp;D, and higher/vocational education.</p>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
       </div>
 
       <div class="card">
         <div class="card-body">
-          <h3>Selected Impact Highlights</h3>
-          <ul>
-            <li>Led a Digital Learning &amp; Teaching roadmap across 9 disciplines and 45+ programmes at Hong Kong's largest vocational education provider, supporting 3,000+ educators.</li>
-            <li>Built 14+ Mini-MOOCs (Moodle + Panopto) reaching 5,000+ learners and launched an institution-wide Online Teaching Pack within weeks of COVID-19 closures.</li>
-            <li>Delivered 30+ webinars and teacher-training programmes rated 4.5/5 or above; trained delegates from China's Ministry of Education and World Bank-funded projects.</li>
-            <li>Shared TEL practice with the EU's CEDEFOP and presented at international conferences in Finland, Japan, Taiwan, and Hong Kong.</li>
-            <li>Grew AI-in-education LinkedIn guidance to 11,800+ impressions in 2025 (up 8,400%+ year on year).</li>
+          <div class="role-header">
+            <h3>Selected Impact Highlights</h3>
+            <span class="role-meta">Track Record</span>
+          </div>
+          <ul class="exp-list">
+            <li><span class="exp-label">Institutional Scale:</span> Led a TEL roadmap across 9 disciplines and 45+ programmes at Hong Kong's largest vocational provider, supporting 3,000+ educators.</li>
+            <li><span class="exp-label">Rapid Digital Rollout:</span> Built 14+ Mini-MOOCs (5,000+ learners) and launched an institution-wide Online Teaching Pack within weeks of COVID-19 closures.</li>
+            <li><span class="exp-label">High-Rated Training:</span> Delivered 30+ webinars and teacher-training programmes rated 4.5/5+, including sessions for China's Ministry of Education and World Bank projects.</li>
+            <li><span class="exp-label">Global Recognition:</span> Shared TEL practice with the EU's CEDEFOP and presented at international conferences in Finland, Japan, Taiwan, and Hong Kong.</li>
+            <li><span class="exp-label">AI Thought Leadership:</span> Grew AI-in-education LinkedIn guidance to 11,800+ impressions in 2025 (+8,400% YoY).</li>
           </ul>
         </div>
       </div>
 
       <div class="card">
         <div class="card-body">
-          <h3>Digital Learning &amp; AI Content Specialist (Contractor) — Evoke Care Group, Croydon</h3>
-          <div class="role-meta">Oct 2026 – Present &bull; Croydon, UK</div>
-          <ul>
-            <li>Design and develop digital learning for residential childcare staff (Residential Support Workers, Team Leaders, Managers): induction, mandatory training, role-specific learning pathways, and competency-based progression frameworks, aligned to Ofsted expectations and the Children’s Homes Regulations.</li>
-            <li>Build interactive SCORM e-learning modules (Articulate Storyline), scenario-based activities, knowledge checks, quizzes and assessments, plus workbooks, job aids, and visual assets that are accessible to diverse learners.</li>
-            <li>Administer the Learn365/Zensai learning platform: course catalogues, training plans, learner pathways, enrolments, reporting, and certification; monitor training compliance and learner progress.</li>
-            <li>Develop AI-assisted content creation processes for e-learning, assessments, and learning resources; explore automation for reporting and knowledge management; promote responsible, ethical use of AI.</li>
-            <li>Review programmes against regulatory and organisational requirements and maintain training records and audit evidence to support inspection readiness.</li>
-            <li>Work with operational leaders, managers, and subject matter experts to translate complex care practice into practical learning, and guide colleagues on digital learning systems and AI tools.</li>
+          <div class="role-header">
+            <h3>Digital Learning &amp; AI Content Specialist (Contractor) &mdash; Evoke Care Group</h3>
+            <span class="role-meta">Oct 2026 – Present &bull; Croydon, UK</span>
+          </div>
+          <ul class="exp-list">
+            <li><span class="exp-label">Care Pathways &amp; Compliance:</span> Design induction, mandatory training, and competency frameworks for residential childcare staff aligned with Ofsted and Children’s Homes Regulations.</li>
+            <li><span class="exp-label">Interactive Content:</span> Build SCORM modules (Articulate Storyline), scenario-based activities, assessments, and accessible job aids for diverse learners.</li>
+            <li><span class="exp-label">LMS Administration:</span> Manage Learn365/Zensai course catalogues, enrolments, certifications, and audit-ready compliance tracking.</li>
+            <li><span class="exp-label">AI &amp; Stakeholder Alignment:</span> Embed ethical AI-assisted content workflows and collaborate with care managers to turn complex practice into practical training.</li>
           </ul>
         </div>
       </div>
 
       <div class="card">
         <div class="card-body">
-          <h3>AI in Education Content Creator — Versa Works Company</h3>
-          <div class="role-meta">Aug 2025 – Present &bull; London &amp; Hong Kong</div>
-          <p>Publish practical guidance on AI tools, prompt engineering, and adoption strategies for educators and L&amp;D professionals, translating model updates into classroom and workplace practice.</p>
+          <div class="role-header">
+            <h3>AI in Education Content Creator &mdash; Versa Works Company</h3>
+            <span class="role-meta">Aug 2025 – Present &bull; London &amp; Hong Kong</span>
+          </div>
+          <ul class="exp-list">
+            <li><span class="exp-label">Applied AI Guidance:</span> Publish practical playbooks on prompt engineering and AI adoption, translating new model releases into classroom and L&amp;D workflows.</li>
+          </ul>
         </div>
       </div>
 
       <div class="card">
         <div class="card-body">
-          <h3>Exchange Tour Leader (Short-Term Contract) — Kent College Pembury</h3>
-          <div class="role-meta">25 Jun – 3 Jul 2026 &bull; UK</div>
-          <p>Served as local teaching guide for a nine-day UK study tour for a Hong Kong secondary school, leading daily one-hour interactive reflection sessions and supporting visits across central London, Leeds Castle, and Tunbridge Wells.</p>
+          <div class="role-header">
+            <h3>Exchange Tour Leader (Contract) &mdash; Kent College Pembury</h3>
+            <span class="role-meta">Jun – Jul 2026 &bull; UK</span>
+          </div>
+          <ul class="exp-list">
+            <li><span class="exp-label">Study Tour Facilitation:</span> Led daily reflective learning sessions and cultural visits across London and Kent for a nine-day Hong Kong secondary school programme.</li>
+          </ul>
         </div>
       </div>
 
       <div class="card">
         <div class="card-body">
-          <h3>Digital Content Lead — Denote Life Technology Limited</h3>
-          <div class="role-meta">Sep 2022 – Oct 2024</div>
-          <p>Led storyline design, scripting, editorial quality, and content strategy for digital learning products, taking an educational board game from needs analysis through publication.</p>
+          <div class="role-header">
+            <h3>Digital Content Lead &mdash; Denote Life Technology Limited</h3>
+            <span class="role-meta">Sep 2022 – Oct 2024</span>
+          </div>
+          <ul class="exp-list">
+            <li><span class="exp-label">Product &amp; Game Design:</span> Directed storyline design, scripting, and editorial quality for digital learning products, taking an educational board game from concept to publication.</li>
+          </ul>
         </div>
       </div>
 
       <div class="card">
         <div class="card-body">
-          <h3>Senior Project Officer &amp; Education Development Officer — Vocational Training Council (VTC)</h3>
-          <div class="role-meta">2009 – 2022 &bull; Hong Kong</div>
-          <p>Led policy and implementation of the Digital Learning &amp; Teaching roadmap across 9 disciplines and 45+ programmes; authored the <em>Guidebook of Online Teaching</em>; supported 16+ VR/AR exemplar projects; chaired TEL governance committees; led QF Levels 2–4 curriculum and accreditation work; and coordinated the Distinguished Lecture Series (15+ international scholars).</p>
+          <div class="role-header">
+            <h3>Senior Project Officer &amp; Education Development Officer &mdash; Vocational Training Council (VTC)</h3>
+            <span class="role-meta">2009 – 2022 &bull; Hong Kong</span>
+          </div>
+          <ul class="exp-list">
+            <li><span class="exp-label">Digital Transformation:</span> Directed policy and rollout for online delivery and e-assessment across 45+ programmes; authored the <em>Guidebook of Online Teaching</em> and supported 16+ VR/AR projects.</li>
+            <li><span class="exp-label">Governance &amp; Quality:</span> Chaired TEL task forces and QA committees, led QF Levels 2–4 curriculum accreditation, and coordinated the Distinguished Lecture Series (15+ international scholars).</li>
+          </ul>
         </div>
       </div>
 
       <div class="card">
         <div class="card-body">
-          <h3>Earlier Career — Editor &amp; Education Resource Developer</h3>
-          <div class="role-meta">2001 – 2009 &bull; VTC, Pearson Education, New Asia Publishing, HKBU</div>
-          <p>Developed textbooks, teaching packages, and e-learning materials for the Hong Kong curriculum, managed publication projects, tutored undergraduate Cantonese (2009), and worked in commercial translation and copywriting (1999–2008).</p>
+          <div class="role-header">
+            <h3>Editor &amp; Education Resource Developer &mdash; VTC, Pearson, New Asia Publishing, HKBU</h3>
+            <span class="role-meta">2001 – 2009 &bull; Hong Kong</span>
+          </div>
+          <ul class="exp-list">
+            <li><span class="exp-label">Publishing &amp; Teaching:</span> Authored and edited curriculum textbooks and e-learning packages, tutored undergraduate Cantonese at HKBU, and delivered commercial translation/copywriting (1999–2008).</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section id="credentials">
       <div class="section-head">
-        <h2>Qualifications, Certifications &amp; Publications</h2>
-        <p class="section-desc">Academic training, AI and coaching credentials, and conference publications.</p>
+        <div>
+          <h2>Qualifications, Certifications &amp; Publications</h2>
+          <p class="section-desc">Academic training, AI and coaching credentials, and conference publications.</p>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <div class="card-body">
             <h3>Education</h3>
-            <ul>
+            <ul class="clean-list">
               <li><strong>MA Chinese Linguistics</strong> (Distinction, with scholarships), The Hong Kong Polytechnic University (2006)</li>
               <li><strong>Graduate Diploma in Adult Education and Training</strong>, The University of Hong Kong (SPACE) (2009)</li>
               <li><strong>BA Translation and Chinese</strong> (Second Class Honours), The Hong Kong Polytechnic University (2001)</li>
@@ -554,7 +660,7 @@
         <div class="card">
           <div class="card-body">
             <h3>Certifications &amp; Credentials</h3>
-            <ul>
+            <ul class="clean-list">
               <li><strong>AI Fluency for Educators</strong> — Anthropic (Mar 2026)</li>
               <li><strong>Gemini Certified Educator</strong> — Google for Education (Sep 2025)</li>
               <li><strong>Blended Learning Essentials</strong> — University of Leeds &amp; UCL IOE (2019)</li>
@@ -569,7 +675,7 @@
       <div class="card" style="margin-top: 16px;">
         <div class="card-body">
           <h3>Selected Publications</h3>
-          <ul>
+          <ul class="clean-list">
             <li>Chung, G. (2021). <em>New Challenges from Teachers' Perspectives in VPET During Pandemic.</em> 14th International Symposium on Advances in Technology Education, Finland.</li>
             <li>Chung, G. (2019). <em>Implementation of MOOC to Facilitate Learning and Teaching in VPET.</em> International Conference on Learning and Teaching in Higher Education, Hong Kong.</li>
             <li><em>Additional conference papers on gamification and vocational teacher training (2012–2018) available on request.</em></li>
@@ -580,7 +686,10 @@
 
     <section id="skills">
       <div class="section-head">
-        <h2>Skills, Tools &amp; Languages</h2>
+        <div>
+          <h2>Skills, Tools &amp; Languages</h2>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
       </div>
 
       <div class="card">
@@ -629,6 +738,12 @@
     </section>
 
     <section id="contact">
+      <div class="section-head">
+        <div>
+          <h2>Get in Touch</h2>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
+      </div>
       <div class="cta-banner">
         <div>
           <h2>Planning an AI or learning initiative?</h2>
