@@ -7,8 +7,12 @@
   <style>
     :root {
       --navy: #14284b;
+      --navy-light: #1e3a6d;
       --teal: #0f766e;
+      --teal-bright: #14b8a6;
       --teal-soft: #e6f4f1;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
       --bg: #f4f7fa;
       --surface: #ffffff;
       --text: #1e293b;
@@ -298,67 +302,258 @@
 
     .service-title h3 { margin-bottom: 0; }
 
-    .role-header {
+    ul.clean-list { padding-left: 18px; }
+    ul.clean-list li { margin-bottom: 6px; }
+
+    /* =========================================================
+       INFOGRAPHIC TIMELINE STYLES (BUYER-FOCUSED STORYTELLING)
+       ========================================================= */
+    .infographic-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .infographic-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f4c5c 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 10px;
+      align-items: center;
+      gap: 16px;
     }
 
-    .role-header h3 { margin-bottom: 0; }
+    .infographic-banner-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
 
-    .role-meta {
-      font-size: 0.85rem;
+    .infographic-banner-sub {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .evolution-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--teal);
-      background: var(--teal-soft);
-      padding: 3px 10px;
+      color: #5eead4;
+    }
+
+    .timeline-track {
+      position: relative;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 8px 0;
+    }
+
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      margin-left: -2px;
+      background: linear-gradient(180deg, #94a3b8 0%, var(--teal) 55%, var(--gold) 100%);
+      border-radius: 4px;
+    }
+
+    .tl-item {
+      position: relative;
+      width: 50%;
+      padding: 0 36px 32px 0;
+      text-align: right;
+    }
+
+    .tl-item:nth-child(even) {
+      left: 50%;
+      padding: 0 0 32px 36px;
+      text-align: left;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 4px;
+    }
+
+    .tl-node {
+      position: absolute;
+      top: 14px;
+      right: -22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      border: 4px solid var(--surface);
+      box-shadow: 0 0 0 3px var(--teal-soft), 0 4px 10px rgba(20, 40, 75, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .tl-item:nth-child(even) .tl-node {
+      right: auto;
+      left: -22px;
+    }
+
+    .tl-item.highlight-stage .tl-node {
+      background: linear-gradient(135deg, var(--teal) 0%, #0d9488 100%);
+      box-shadow: 0 0 0 4px var(--gold-soft), 0 6px 14px rgba(15, 118, 110, 0.28);
+    }
+
+    .tl-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tl-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(20, 40, 75, 0.08);
+      border-color: var(--teal);
+      background: #ffffff;
+    }
+
+    .tl-item.highlight-stage .tl-card {
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1.5px solid var(--teal);
+    }
+
+    .tl-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tl-item:nth-child(even) .tl-top-row {
+      justify-content: flex-start;
+    }
+
+    .tl-step-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--navy);
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
-    .exp-list {
-      list-style: none;
-      padding-left: 0;
+    .tl-item.highlight-stage .tl-step-num {
+      background: var(--gold);
     }
 
-    .exp-list li {
-      position: relative;
-      padding-left: 16px;
-      margin-bottom: 8px;
-      font-size: 0.96rem;
-    }
-
-    .exp-list li:last-child { margin-bottom: 0; }
-
-    .exp-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--teal);
+    .tl-years {
+      font-size: 0.82rem;
       font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
     }
 
-    .exp-label {
-      font-weight: 600;
+    .tl-title {
+      font-size: 1.12rem;
+      font-weight: 700;
       color: var(--navy);
+      margin-bottom: 2px;
     }
 
-    ul.clean-list { padding-left: 18px; }
-    ul.clean-list li { margin-bottom: 6px; }
+    .tl-org {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tl-desc {
+      font-size: 0.93rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .tl-value-box {
+      background: #ffffff;
+      border-left: 3px solid var(--teal);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--navy);
+      text-align: left;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+
+    .tl-item.highlight-stage .tl-value-box {
+      border-left-color: var(--gold);
+      background: #fffbeb;
+    }
+
+    .tl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      justify-content: flex-end;
+    }
+
+    .tl-item:nth-child(even) .tl-tags {
+      justify-content: flex-start;
+    }
+
+    .tl-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--navy-light);
+      background: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .toolkit-strip {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
 
     .pill-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .pill {
       background: var(--teal-soft);
       color: var(--teal);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
@@ -396,6 +591,33 @@
 
     footer a { color: var(--navy); text-decoration: none; font-weight: 500; }
 
+    @media (max-width: 760px) {
+      .timeline-track::before {
+        left: 22px;
+        margin-left: 0;
+      }
+      .tl-item,
+      .tl-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding: 0 0 26px 58px;
+        text-align: left;
+      }
+      .tl-node,
+      .tl-item:nth-child(even) .tl-node {
+        left: 2px;
+        right: auto;
+        width: 40px;
+        height: 40px;
+      }
+      .tl-top-row,
+      .tl-item:nth-child(even) .tl-top-row,
+      .tl-tags,
+      .tl-item:nth-child(even) .tl-tags {
+        justify-content: flex-start;
+      }
+    }
+
     @media (max-width: 720px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; }
       .selfie { margin: 0 auto; }
@@ -405,6 +627,7 @@
 
     @media (max-width: 480px) {
       .hero-body { padding: 24px 20px; }
+      .infographic-wrap { padding: 22px 16px; }
       h1 { font-size: 1.75rem; }
     }
   </style>
@@ -415,9 +638,8 @@
       <a class="brand" href="#top">Gloria Kit-Man Chung</a>
       <div class="nav-links">
         <a href="#services">Services</a>
-        <a href="#experience">Experience</a>
         <a href="#credentials">Credentials</a>
-        <a href="#skills">Skills</a>
+        <a href="#journey">20-Yr Journey</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
@@ -534,108 +756,6 @@
       </div>
     </section>
 
-    <section id="experience">
-      <div class="section-head">
-        <div>
-          <h2>Experience &amp; Proof of Impact</h2>
-          <p class="section-desc">Key career milestones across digital learning strategy, AI adoption, residential care L&amp;D, and higher/vocational education.</p>
-        </div>
-        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="role-header">
-            <h3>Selected Impact Highlights</h3>
-            <span class="role-meta">Track Record</span>
-          </div>
-          <ul class="exp-list">
-            <li><span class="exp-label">Institutional Scale:</span> Led a TEL roadmap across 9 disciplines and 45+ programmes at Hong Kong's largest vocational provider, supporting 3,000+ educators.</li>
-            <li><span class="exp-label">Rapid Digital Rollout:</span> Built 14+ Mini-MOOCs (5,000+ learners) and launched an institution-wide Online Teaching Pack within weeks of COVID-19 closures.</li>
-            <li><span class="exp-label">High-Rated Training:</span> Delivered 30+ webinars and teacher-training programmes rated 4.5/5+, including sessions for China's Ministry of Education and World Bank projects.</li>
-            <li><span class="exp-label">Global Recognition:</span> Shared TEL practice with the EU's CEDEFOP and presented at international conferences in Finland, Japan, Taiwan, and Hong Kong.</li>
-            <li><span class="exp-label">AI Thought Leadership:</span> Grew AI-in-education LinkedIn guidance to 11,800+ impressions in 2025 (+8,400% YoY).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="role-header">
-            <h3>Digital Learning &amp; AI Content Specialist (Contractor) &mdash; Evoke Care Group</h3>
-            <span class="role-meta">Oct 2026 – Present &bull; Croydon, UK</span>
-          </div>
-          <ul class="exp-list">
-            <li><span class="exp-label">Care Pathways &amp; Compliance:</span> Design induction, mandatory training, and competency frameworks for residential childcare staff aligned with Ofsted and Children’s Homes Regulations.</li>
-            <li><span class="exp-label">Interactive Content:</span> Build SCORM modules (Articulate Storyline), scenario-based activities, assessments, and accessible job aids for diverse learners.</li>
-            <li><span class="exp-label">LMS Administration:</span> Manage Learn365/Zensai course catalogues, enrolments, certifications, and audit-ready compliance tracking.</li>
-            <li><span class="exp-label">AI &amp; Stakeholder Alignment:</span> Embed ethical AI-assisted content workflows and collaborate with care managers to turn complex practice into practical training.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="role-header">
-            <h3>AI in Education Content Creator &mdash; Versa Works Company</h3>
-            <span class="role-meta">Aug 2025 – Present &bull; London &amp; Hong Kong</span>
-          </div>
-          <ul class="exp-list">
-            <li><span class="exp-label">Applied AI Guidance:</span> Publish practical playbooks on prompt engineering and AI adoption, translating new model releases into classroom and L&amp;D workflows.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="role-header">
-            <h3>Exchange Tour Leader (Contract) &mdash; Kent College Pembury</h3>
-            <span class="role-meta">Jun – Jul 2026 &bull; UK</span>
-          </div>
-          <ul class="exp-list">
-            <li><span class="exp-label">Study Tour Facilitation:</span> Led daily reflective learning sessions and cultural visits across London and Kent for a nine-day Hong Kong secondary school programme.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="role-header">
-            <h3>Digital Content Lead &mdash; Denote Life Technology Limited</h3>
-            <span class="role-meta">Sep 2022 – Oct 2024</span>
-          </div>
-          <ul class="exp-list">
-            <li><span class="exp-label">Product &amp; Game Design:</span> Directed storyline design, scripting, and editorial quality for digital learning products, taking an educational board game from concept to publication.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="role-header">
-            <h3>Senior Project Officer &amp; Education Development Officer &mdash; Vocational Training Council (VTC)</h3>
-            <span class="role-meta">2009 – 2022 &bull; Hong Kong</span>
-          </div>
-          <ul class="exp-list">
-            <li><span class="exp-label">Digital Transformation:</span> Directed policy and rollout for online delivery and e-assessment across 45+ programmes; authored the <em>Guidebook of Online Teaching</em> and supported 16+ VR/AR projects.</li>
-            <li><span class="exp-label">Governance &amp; Quality:</span> Chaired TEL task forces and QA committees, led QF Levels 2–4 curriculum accreditation, and coordinated the Distinguished Lecture Series (15+ international scholars).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-body">
-          <div class="role-header">
-            <h3>Editor &amp; Education Resource Developer &mdash; VTC, Pearson, New Asia Publishing, HKBU</h3>
-            <span class="role-meta">2001 – 2009 &bull; Hong Kong</span>
-          </div>
-          <ul class="exp-list">
-            <li><span class="exp-label">Publishing &amp; Teaching:</span> Authored and edited curriculum textbooks and e-learning packages, tutored undergraduate Cantonese at HKBU, and delivered commercial translation/copywriting (1999–2008).</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <section id="credentials">
       <div class="section-head">
         <div>
@@ -684,54 +804,193 @@
       </div>
     </section>
 
-    <section id="skills">
+    <!-- INFOGRAPHIC TIMELINE SECTION -->
+    <section id="journey">
       <div class="section-head">
         <div>
-          <h2>Skills, Tools &amp; Languages</h2>
+          <h2>From Print Pages to AI-Powered Learning</h2>
+          <p class="section-desc">A 20+ year visual roadmap showing how curriculum craft, pedagogy, and EdTech leadership converge into modern AI learning consultancy.</p>
         </div>
         <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
       </div>
 
-      <div class="card">
-        <div class="card-body">
-          <h3>Learning Design &amp; Leadership</h3>
-          <div class="pill-group">
-            <span class="pill">Instructional Design</span>
-            <span class="pill">Blended &amp; Online Learning</span>
-            <span class="pill">Mini-MOOCs</span>
-            <span class="pill">Assessment Design</span>
-            <span class="pill">Curriculum Alignment</span>
-            <span class="pill">Gamification</span>
-            <span class="pill">TEL Roadmaps</span>
-            <span class="pill">Project &amp; Budget Management</span>
-            <span class="pill">Quality Assurance</span>
-            <span class="pill">Stakeholder Engagement</span>
+      <div class="infographic-wrap">
+        <div class="infographic-banner">
+          <div>
+            <div class="infographic-banner-title">Why Work With Gloria? Proven Evolution Across Every Layer of L&amp;D</div>
+            <div class="infographic-banner-sub">Not just an AI tool trainer — an instructional architect who has built learning at every scale since 2001.</div>
+          </div>
+          <div class="evolution-arrow">
+            <span>Print Content</span>
+            <span>&rarr;</span>
+            <span>Pedagogy</span>
+            <span>&rarr;</span>
+            <span>TEL &amp; AR/VR</span>
+            <span>&rarr;</span>
+            <span>AI Strategy</span>
+          </div>
+        </div>
+
+        <div class="timeline-track">
+
+          <!-- Stage 1 -->
+          <div class="tl-item">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num">Stage 01</span>
+                <span class="tl-years">2001 – 2006</span>
+              </div>
+              <div class="tl-title">Textbook &amp; Curriculum Editor</div>
+              <div class="tl-org">Pearson Education &amp; New Asia Publishing</div>
+              <p class="tl-desc">Transformed dense subject manuscripts into structured, interactive classroom activities and learner-friendly study resources.</p>
+              <div class="tl-value-box">
+                <strong>Buyer Value:</strong> Turns complex technical or regulatory material into clear, engaging learner journeys.
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Content Structuring</span>
+                <span class="tl-tag">Interactive Activities</span>
+                <span class="tl-tag">Bilingual Editorial</span>
+              </div>
+            </div>
           </div>
 
-          <h3 style="margin-top: 18px;">AI &amp; EdTech Tools</h3>
-          <div class="pill-group">
-            <span class="pill">Gemini</span>
-            <span class="pill">Claude</span>
-            <span class="pill">ChatGPT</span>
-            <span class="pill">Articulate Storyline</span>
-            <span class="pill">Learn365</span>
-            <span class="pill">Zensai</span>
-            <span class="pill">Perform365</span>
-            <span class="pill">Moodle</span>
-            <span class="pill">MS Teams</span>
-            <span class="pill">Panopto</span>
-            <span class="pill">Kahoot</span>
-            <span class="pill">Padlet</span>
-            <span class="pill">Quizlet</span>
-            <span class="pill">Canva</span>
-            <span class="pill">Synthesia</span>
+          <!-- Stage 2 -->
+          <div class="tl-item">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num">Stage 02</span>
+                <span class="tl-years">2006 – 2009</span>
+              </div>
+              <div class="tl-title">Higher Diploma Editor</div>
+              <div class="tl-org">Vocational Training Council (VTC)</div>
+              <p class="tl-desc">Engineered standardised templates and modular Teaching &amp; Learning Packages (TLPs) across multi-disciplinary programmes.</p>
+              <div class="tl-value-box">
+                <strong>Buyer Value:</strong> Builds repeatable, scalable learning blueprints and high quality-assurance standards.
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Standardised Templates</span>
+                <span class="tl-tag">TLP Architecture</span>
+                <span class="tl-tag">Quality Assurance</span>
+              </div>
+            </div>
           </div>
 
-          <h3 style="margin-top: 18px;">Languages</h3>
-          <div class="pill-group">
-            <span class="pill">English (Proficient)</span>
-            <span class="pill">Cantonese (Native)</span>
-            <span class="pill">Mandarin (Proficient)</span>
+          <!-- Stage 3 -->
+          <div class="tl-item">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num">Stage 03</span>
+                <span class="tl-years">2009 – 2017</span>
+              </div>
+              <div class="tl-title">Education Development Officer</div>
+              <div class="tl-org">Vocational Training Council (VTC)</div>
+              <p class="tl-desc">Led instructional design, adult pedagogy, and faculty training as vocational education evolved from VET to VPET.</p>
+              <div class="tl-value-box">
+                <strong>Buyer Value:</strong> Grounds every workshop and digital module in proven adult learning science — never "tech for tech's sake."
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Instructional Design</span>
+                <span class="tl-tag">VET to VPET Pedagogy</span>
+                <span class="tl-tag">Train-the-Trainer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="tl-item">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num">Stage 04</span>
+                <span class="tl-years">2017 – 2022</span>
+              </div>
+              <div class="tl-title">Senior Project Officer (SPO)</div>
+              <div class="tl-org">Vocational Training Council (VTC)</div>
+              <p class="tl-desc">Directed ADDIE-led digital transformation across 45+ programmes, launching 14+ Mini-MOOCs and 16+ AR/VR exemplar projects for 3,000+ educators.</p>
+              <div class="tl-value-box">
+                <strong>Buyer Value:</strong> Proven ability to lead large-scale digital adoption, LMS rollouts, and rapid organisational change.
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">TEL Strategy</span>
+                <span class="tl-tag">AR / VR &amp; MOOCs</span>
+                <span class="tl-tag">ADDIE at Scale</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 5 (Current Highlight) -->
+          <div class="tl-item highlight-stage">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4"></path>
+                <path d="m16.2 7.8 2.9-2.9"></path>
+                <path d="M18 12h4"></path>
+                <path d="m16.2 16.2 2.9 2.9"></path>
+                <path d="M12 18v4"></path>
+                <path d="m4.9 19.1 2.9-2.9"></path>
+                <path d="M2 12h4"></path>
+                <path d="m4.9 4.9 2.9 2.9"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num">Today &bull; Stage 05</span>
+                <span class="tl-years">2022 – Present</span>
+              </div>
+              <div class="tl-title">Bilingual AI Learning &amp; Leadership Consultant</div>
+              <div class="tl-org">Versa Works Company &bull; Evoke Care Group &bull; UK &amp; HK</div>
+              <p class="tl-desc">Fusing generative AI (Gemini, Claude, ChatGPT), SCORM e-learning (Articulate Storyline), Learn365/Zensai ecosystems, and corporate coaching into practical workplace training.</p>
+              <div class="tl-value-box">
+                <strong>Buyer Value:</strong> Faster, compliant, human-reviewed course production and hands-on AI fluency workshops that deliver measurable workplace impact.
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">AI in Education &amp; L&amp;D</span>
+                <span class="tl-tag">Storyline &amp; Learn365</span>
+                <span class="tl-tag">DISC &amp; Executive Coaching</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="toolkit-strip">
+          <div>
+            <strong style="color: var(--navy); font-size: 0.95rem;">Core Platforms, AI Stack &amp; Languages:</strong>
+            <div class="pill-group">
+              <span class="pill">Gemini &bull; Claude &bull; ChatGPT</span>
+              <span class="pill">Articulate Storyline</span>
+              <span class="pill">Learn365 / Zensai / Perform365</span>
+              <span class="pill">Moodle &bull; MS Teams &bull; Panopto</span>
+              <span class="pill">ADDIE &amp; Ofsted Compliance</span>
+              <span class="pill">English &bull; 粵語 &bull; 普通話</span>
+            </div>
           </div>
         </div>
       </div>
