@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>钟洁雯 Gloria Kit-Man Chung — 双语 AI 学习与领导力顾问</title>
+  <style>
+    :root {
+      --navy: #14284b;
+      --navy-light: #1e3a6d;
+      --teal: #0f766e;
+      --teal-bright: #14b8a6;
+      --teal-soft: #e6f4f1;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #526071;
+      --line: #e2e8f0;
+      --shadow: 0 8px 24px rgba(20, 40, 75, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 12px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f4fbfa 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+
+    .top-banner {
+      position: relative;
+      background:
+        radial-gradient(circle at 86% 24%, rgba(20, 184, 166, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 14% 85%, rgba(245, 158, 11, 0.16) 0%, transparent 44%),
+        linear-gradient(125deg, #0f2942 0%, #134e5e 52%, #197278 100%);
+      padding: 28px 36px;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .top-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .banner-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .banner-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .banner-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2dd4bf 0%, #fbbf24 100%);
+      color: #0b2239;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .banner-company {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #99f6e4;
+    }
+
+    .banner-headline {
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      max-width: 620px;
+    }
+
+    .banner-headline span {
+      color: #fde68a;
+    }
+
+    .banner-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .banner-pill {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f0fdfa;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero-body {
+      padding: 32px 36px 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .selfie {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid var(--surface);
+      box-shadow: 0 6px 18px rgba(20, 40, 75, 0.16);
+      background: #dbeafe;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .meta-line {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-teal { background: var(--teal); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(20, 40, 75, 0.03);
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    section { margin-bottom: 44px; scroll-margin-top: 20px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-btn:hover {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(20, 40, 75, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .grid-3 .card,
+    .grid-2 .card { margin-bottom: 0; }
+
+    .card-body { padding: 22px 24px; }
+
+    .service-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .service-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .service-title h3 { margin-bottom: 0; }
+
+    /* =========================================================
+       8-PHOTO SHOWCASE STRIP UNDER SERVICES
+       ========================================================= */
+    .media-showcase {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px 24px;
+      box-shadow: 0 4px 16px rgba(20, 40, 75, 0.04);
+    }
+
+    .media-showcase-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .media-showcase-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .media-showcase-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .gallery-8 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 3px 10px rgba(20, 40, 75, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(20, 40, 75, 0.14);
+      border-color: var(--teal);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 22px 11px 9px;
+      background: linear-gradient(180deg, rgba(20, 40, 75, 0) 0%, rgba(20, 40, 75, 0.86) 100%);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    ul.clean-list { padding-left: 18px; }
+    ul.clean-list li { margin-bottom: 6px; }
+
+    /* =========================================================
+       INFOGRAPHIC TIMELINE STYLES (BUYER-FOCUSED STORYTELLING)
+       ========================================================= */
+    .infographic-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .infographic-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #0f4c5c 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .infographic-banner-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .infographic-banner-sub {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .evolution-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #5eead4;
+    }
+
+    .timeline-track {
+      position: relative;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 8px 0;
+    }
+
+    .timeline-track::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      margin-left: -2px;
+      background: linear-gradient(180deg, #94a3b8 0%, var(--teal) 55%, var(--gold) 100%);
+      border-radius: 4px;
+    }
+
+    .tl-item {
+      position: relative;
+      width: 50%;
+      padding: 0 36px 32px 0;
+      text-align: right;
+    }
+
+    .tl-item:nth-child(even) {
+      left: 50%;
+      padding: 0 0 32px 36px;
+      text-align: left;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 4px;
+    }
+
+    .tl-node {
+      position: absolute;
+      top: 14px;
+      right: -22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      border: 4px solid var(--surface);
+      box-shadow: 0 0 0 3px var(--teal-soft), 0 4px 10px rgba(20, 40, 75, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .tl-item:nth-child(even) .tl-node {
+      right: auto;
+      left: -22px;
+    }
+
+    .tl-item.highlight-stage .tl-node {
+      background: linear-gradient(135deg, var(--teal) 0%, #0d9488 100%);
+      box-shadow: 0 0 0 4px var(--gold-soft), 0 6px 14px rgba(15, 118, 110, 0.28);
+    }
+
+    .tl-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tl-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(20, 40, 75, 0.08);
+      border-color: var(--teal);
+      background: #ffffff;
+    }
+
+    .tl-item.highlight-stage .tl-card {
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1.5px solid var(--teal);
+    }
+
+    .tl-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tl-item:nth-child(even) .tl-top-row {
+      justify-content: flex-start;
+    }
+
+    .tl-step-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--navy);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tl-item.highlight-stage .tl-step-num {
+      background: var(--gold);
+    }
+
+    .tl-years {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .tl-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .tl-org {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tl-desc {
+      font-size: 0.93rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .tl-value-box {
+      background: #ffffff;
+      border-left: 3px solid var(--teal);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--navy);
+      text-align: left;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+
+    .tl-item.highlight-stage .tl-value-box {
+      border-left-color: var(--gold);
+      background: #fffbeb;
+    }
+
+    .tl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      justify-content: flex-end;
+    }
+
+    .tl-item:nth-child(even) .tl-tags {
+      justify-content: flex-start;
+    }
+
+    .tl-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--navy-light);
+      background: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .toolkit-strip {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .cta-banner {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cta-banner h2 { color: #ffffff; margin-bottom: 6px; }
+    .cta-banner p { color: #cbd5e1; max-width: 560px; }
+    .cta-banner .btn-teal { background: #14b8a6; color: #062826; }
+    .cta-banner .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer a { color: var(--navy); text-decoration: none; font-weight: 500; }
+
+    @media (max-width: 820px) {
+      .gallery-8 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .timeline-track::before {
+        left: 22px;
+        margin-left: 0;
+      }
+      .tl-item,
+      .tl-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        padding: 0 0 26px 58px;
+        text-align: left;
+      }
+      .tl-node,
+      .tl-item:nth-child(even) .tl-node {
+        left: 2px;
+        right: auto;
+        width: 40px;
+        height: 40px;
+      }
+      .tl-top-row,
+      .tl-item:nth-child(even) .tl-top-row,
+      .tl-tags,
+      .tl-item:nth-child(even) .tl-tags {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .selfie { margin: 0 auto; }
+      .cta-row { justify-content: center; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .top-banner { padding: 24px 22px; }
+      .banner-pills { justify-content: flex-start; }
+      .banner-headline { font-size: 1.22rem; }
+    }
+
+    @media (max-width: 480px) {
+      .top-banner { padding: 20px 18px; }
+      .hero-body { padding: 24px 20px; }
+      .infographic-wrap { padding: 22px 16px; }
+      .media-showcase { padding: 18px 16px; }
+      h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="container">
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="#top" data-i18n="brand">钟洁雯 Gloria Kit-Man Chung</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#services" data-i18n="nav_services">服务项目</a>
+          <a href="#journey" data-i18n="nav_journey">二十年历程</a>
+          <a href="#credentials" data-i18n="nav_credentials">资历认证</a>
+          <a href="#contact" data-i18n="nav_contact">联系我们</a>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <a class="lang-btn" href="../" style="text-decoration:none;">EN</a>
+          <a class="lang-btn" href="../zh-hant/" style="text-decoration:none;">繁體中文</a>
+          <a class="lang-btn active" href="../zh-hans/" style="text-decoration:none;" aria-current="page">简体中文</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="top-banner" role="banner" aria-label="Versa Works Company Header">
+        <div class="banner-inner">
+          <div>
+            <div class="banner-brand-row">
+              <span class="banner-mark" aria-hidden="true">VW</span>
+              <span class="banner-company" data-i18n="banner_company">Versa Works Company • AI 与数字学习顾问</span>
+            </div>
+            <div class="banner-headline" data-i18n-html="banner_headline">实用 AI 素养、可扩展学习与<span>真实影响力</span></div>
+          </div>
+          <div class="banner-pills" aria-label="Executive focus areas">
+            <span class="banner-pill" data-i18n="bp1">AI 素养与治理</span>
+            <span class="banner-pill" data-i18n="bp2">教学架构设计</span>
+            <span class="banner-pill" data-i18n="bp3">英港 • EN / 粤语 / 普通话</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-grid">
+          <img src="../selfie.JPG" alt="Gloria Kit-Man Chung" class="selfie" />
+          <div>
+            <span class="eyebrow" data-i18n="eyebrow">英国及香港 • 双语／三语 EN / 粤语 / 普通话</span>
+            <h1 data-i18n="h1">钟洁雯 Gloria Kit-Man Chung</h1>
+            <div class="subtitle" data-i18n="subtitle">双语 AI 学习与领导力顾问 • 资深课程设计师</div>
+            <div class="meta-line" data-i18n="meta_line">Versa Works Company • 伦敦及香港 • 线上及面授</div>
+            <p class="lead" data-i18n="hero_lead">我协助机构与教育单位将 AI 及数字学习转化为自信而实用的日常实践。结合超过二十年的教学设计、技术辅助学习（TEL）领导及成人培训经验与实战 AI 素养，我以英语、粤语及普通话提供切合需求的培训与顾问课程。</p>
+            <div class="cta-row">
+              <a class="btn btn-teal" data-i18n="cta_book" href="mailto:gloria.chungkm@gmail.com?subject=Discovery%20Call%20%E2%80%94%20AI%20%26%20Learning%20Consulting">预约探索会议</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/gloria-chungkm" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="stats" aria-label="Key track record highlights">
+      <div class="stat-card">
+        <div class="stat-num" data-i18n="stat1_num">20+ 年</div>
+        <div class="stat-label" data-i18n="stat1_lbl">教学设计与成人培训经验</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3,000+</div>
+        <div class="stat-label" data-i18n="stat2_lbl">支持超过 45 个课程的教育工作者</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">14+ MOOCs</div>
+        <div class="stat-label" data-i18n="stat3_lbl">触及超过 5,000 名学习者</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4.8+ / 5</div>
+        <div class="stat-label" data-i18n="stat4_lbl">培训及线上研讨会稳定高评分</div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="services_h2">顾问服务与培训课程</h2>
+          <p class="section-desc" data-i18n="services_desc">为 L&D 团队、教育工作者及领导层量身定制工作坊、课程设计冲刺及教练指导。</p>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <div class="service-title">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </span>
+              <h3 data-i18n="svc1_h3">数字学习设计与策略</h3>
+            </div>
+            <p>
+              <span data-i18n-html="svc1_p1"><strong>AI 赋能学习设计：</strong>高质量课程设计、脚本、测评及学习教材，并内建人工审核机制。</span>
+            </p>
+            <p style="margin-top: 10px;">
+              <span data-i18n-html="svc1_p2"><strong>数字学习策略与建设：</strong>数字化及 AI 采用蓝图、Moodle、MS Teams、Learn365、Zensai、Perform365 及 Panopto 建设、MOOC 课程及实用线上教学工具包。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="service-title">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4"></path>
+                  <path d="m16.2 7.8 2.9-2.9"></path>
+                  <path d="M18 12h4"></path>
+                  <path d="m16.2 16.2 2.9 2.9"></path>
+                  <path d="M12 18v4"></path>
+                  <path d="m4.9 19.1 2.9-2.9"></path>
+                  <path d="M2 12h4"></path>
+                  <path d="m4.9 4.9 2.9 2.9"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+              <h3 data-i18n="svc2_h3">定制化培训工作坊</h3>
+            </div>
+            <p>
+              <span data-i18n-html="svc2_p1"><strong>AI 素养工作坊：</strong>为 L&D 团队、培训师及教育工作者提供实战课程，涵盖提示工程、安全使用 Gemini、Claude、ChatGPT 及 Copilot，以及将 AI 融入日常工作。</span>
+            </p>
+            <p style="margin-top: 10px;">
+              <span data-i18n-html="svc2_p2"><strong>专业发展工作坊：</strong>互动且实用的培训，强化协作、沟通、团队建设及日常职场效能。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="service-title">
+              <span class="service-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+              <h3 data-i18n="svc3_h3">领导力教练、培训导师及主持</h3>
+            </div>
+            <p data-i18n="svc3_p1">一对一教练指导、DISC 团队工作坊、注册企业教练、培训导师（Train-the-Trainer）课程、双语脚本及本地化，以及会议司仪或线上研讨会主持。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-IMAGE SHOWCASE UNDER SERVICES -->
+      <div class="media-showcase" aria-label="Services in action gallery">
+        <div class="media-showcase-header">
+          <div class="media-showcase-title" data-i18n="gal_title">实况花絮：主题演讲、工作坊、教练指导与媒体</div>
+          <div class="media-showcase-note" data-i18n="gal_note">精选课程、工作坊、教练指导及演讲时刻</div>
+        </div>
+
+        <div class="gallery-8">
+          <figure class="gallery-card">
+            <img src="../dialogue-hk-dj.JPG" alt="Dialogue with HK Famous DJ" />
+            <figcaption class="gallery-caption" data-i18n="gal_1">与香港知名 DJ 对谈</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="../webinar.JPG" alt="Webinar" />
+            <figcaption class="gallery-caption" data-i18n="gal_2">线上研讨会</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="../online-coaching.JPG" alt="Online Coaching" />
+            <figcaption class="gallery-caption" data-i18n="gal_3">线上教练指导</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="../onsite-workshop.JPG" alt="On-Site Workshop" />
+            <figcaption class="gallery-caption" data-i18n="gal_4">线下工作坊</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="../workplace-training.JPG" alt="Workplace Training" />
+            <figcaption class="gallery-caption" data-i18n="gal_5">职场培训</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="../interview-shooting.JPG" alt="Interview Shooting" />
+            <figcaption class="gallery-caption" data-i18n="gal_6">访谈拍摄</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="../learning-teaching-expo-seminar.JPG" alt="Learning and Teaching Expo Seminar" />
+            <figcaption class="gallery-caption" data-i18n="gal_7">学与教博览研讨会</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <img src="../keynote-speaker.JPG" alt="Conference &amp; Panel Speaking" />
+            <figcaption class="gallery-caption" data-i18n="gal_8">会议及专题演讲</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFOGRAPHIC TIMELINE SECTION -->
+    <section id="journey">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="journey_h2">从纸本教材到 AI 赋能学习</h2>
+          <p class="section-desc" data-i18n="journey_desc">二十多年可视化历程，展现课程工艺、教学法与教育科技领导如何汇聚为现代 AI 学习顾问服务。</p>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
+      </div>
+
+      <div class="infographic-wrap">
+        <div class="infographic-banner">
+          <div>
+            <div class="infographic-banner-title" data-i18n="tl_banner_title">为何与 Gloria 合作？横跨 L&D 各层面的实证演进</div>
+            <div class="infographic-banner-sub" data-i18n="tl_banner_sub">不仅是 AI 工具培训师——更是自 2001 年起构建各类规模学习方案的教学架构师。</div>
+          </div>
+          <div class="evolution-arrow">
+            <span data-i18n="ev1">纸本内容</span>
+            <span>&rarr;</span>
+            <span data-i18n="ev2">教学法</span>
+            <span>&rarr;</span>
+            <span data-i18n="ev3">TEL 与 AR/VR</span>
+            <span>&rarr;</span>
+            <span data-i18n="ev4">AI 策略</span>
+          </div>
+        </div>
+
+        <div class="timeline-track">
+
+          <!-- Stage 1 -->
+          <div class="tl-item">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num" data-i18n="s1_step">阶段 01</span>
+                <span class="tl-years">2001 – 2006</span>
+              </div>
+              <div class="tl-title" data-i18n="s1_title">教科书及课程编辑</div>
+              <div class="tl-org" data-i18n="s1_org">培生教育及新亚洲出版社</div>
+              <p class="tl-desc" data-i18n="s1_desc">将艰深的学科原稿及“学会学习”课程教材，转化为结构清晰、互动的课堂活动与易于自学的资源。</p>
+              <div class="tl-value-box">
+                <span data-i18n-html="s1_val"><strong>客户价值：</strong>将复杂的技术或合规资料转化为清晰、具吸引力的学习历程。</span>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Learning to Learn Curriculum</span>
+                <span class="tl-tag">Interactive Activities</span>
+                <span class="tl-tag">Bilingual Editorial</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="tl-item">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num" data-i18n="s2_step">阶段 02</span>
+                <span class="tl-years">2006 – 2009</span>
+              </div>
+              <div class="tl-title" data-i18n="s2_title">学与教套装（TLPs）编辑</div>
+              <div class="tl-org">Vocational Training Council (VTC)</div>
+              <p class="tl-desc" data-i18n="s2_desc">于 3-3-4 学制改革下，为基础至高级文凭的跨学科课程设计标准化模板及模块化学与教套装（TLPs）。</p>
+              <div class="tl-value-box">
+                <span data-i18n-html="s2_val"><strong>客户价值：</strong>建立可重复、可扩展的学习蓝图及高标准质量保证。</span>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">3-3-4 Curriculum Reform</span>
+                <span class="tl-tag">TLP Architecture</span>
+                <span class="tl-tag">Quality Assurance</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="tl-item">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num" data-i18n="s3_step">阶段 03</span>
+                <span class="tl-years">2009 – 2017</span>
+              </div>
+              <div class="tl-title" data-i18n="s3_title">教育发展主任</div>
+              <div class="tl-org">Vocational Training Council (VTC)</div>
+              <p class="tl-desc" data-i18n="s3_desc">在职业教育由 VET 演进至 VPET 期间，主导教学设计、成人教学法及师资培训——担任变革推动者，向公众及利益相关方推广“专业精神”。</p>
+              <div class="tl-value-box">
+                <span data-i18n-html="s3_val"><strong>客户价值：</strong>每个工作坊与数字单元均建基于实证成人学习科学及职业专业精神——绝非为用科技而用科技。</span>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Change Agent &bull; Professionalism</span>
+                <span class="tl-tag">VET to VPET Pedagogy</span>
+                <span class="tl-tag">Train-the-Trainer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="tl-item">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num" data-i18n="s4_step">阶段 04</span>
+                <span class="tl-years">2017 – 2022</span>
+              </div>
+              <div class="tl-title" data-i18n="s4_title">高级项目主任（SPO）</div>
+              <div class="tl-org">Vocational Training Council (VTC)</div>
+              <p class="tl-desc" data-i18n="s4_desc">以 ADDIE 模式推动超过 45 个课程的数字化转型，推出 14+ 个微型 MOOC 及 16+ 个 AR/VR 示范项目，支持超过 3,000 名教育工作者。</p>
+              <div class="tl-value-box">
+                <span data-i18n-html="s4_val"><strong>客户价值：</strong>具备领导大规模数字采用、Moodle 与 Microsoft Teams 推行及快速组织变革的实战能力。</span>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Moodle &amp; Microsoft Teams</span>
+                <span class="tl-tag">AR / VR &amp; MOOCs</span>
+                <span class="tl-tag">ADDIE at Scale</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 5 (Current Highlight) -->
+          <div class="tl-item highlight-stage">
+            <div class="tl-node" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4"></path>
+                <path d="m16.2 7.8 2.9-2.9"></path>
+                <path d="M18 12h4"></path>
+                <path d="m16.2 16.2 2.9 2.9"></path>
+                <path d="M12 18v4"></path>
+                <path d="m4.9 19.1 2.9-2.9"></path>
+                <path d="M2 12h4"></path>
+                <path d="m4.9 4.9 2.9 2.9"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <div class="tl-card">
+              <div class="tl-top-row">
+                <span class="tl-step-num" data-i18n="s5_step">现今 • 阶段 05</span>
+                <span class="tl-years" data-i18n="s5_years">2022 – 至今</span>
+              </div>
+              <div class="tl-title" data-i18n="s5_title">双语 AI 学习与领导力顾问</div>
+              <div class="tl-org" data-i18n="s5_org">Versa Works Company • Evoke Care Group • 英国及香港</div>
+              <p class="tl-desc" data-i18n="s5_desc">融合生成式 AI（Gemini、Co-Pilot、Claude、ChatGPT）、SCORM 电子学习（eXeLearning、Articulate Storyline）、Learn365/Perform 365/Zensai 生态系统及企业教练指导，转化为实用的职场培训。</p>
+              <div class="tl-value-box">
+                <span data-i18n-html="s5_val"><strong>客户价值：</strong>更快速、合规且经人工审核的课程制作，以及带来可衡量职场成效的实战 AI 素养工作坊。</span>
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">AI in Education &amp; L&amp;D</span>
+                <span class="tl-tag">Storyline, eXeLearning &amp; Learn365</span>
+                <span class="tl-tag">DISC &amp; Executive Coaching</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="toolkit-strip">
+          <div>
+            <strong style="color: var(--navy); font-size: 0.95rem;" data-i18n="toolkit_lbl">核心平台、AI 工具及语言：</strong>
+            <div class="pill-group">
+              <span class="pill">Gemini &bull; Claude &bull; ChatGPT</span>
+              <span class="pill">Articulate Storyline</span>
+              <span class="pill">Learn365 / Zensai / Perform365</span>
+              <span class="pill">Moodle &bull; MS Teams &bull; Panopto</span>
+              <span class="pill">ADDIE &amp; Ofsted Compliance</span>
+              <span class="pill">English &bull; 粵語 &bull; 普通話</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="cred_h2">学历、专业认证与论著</h2>
+          <p class="section-desc" data-i18n="cred_desc">学术训练、AI 及教练认证，以及会议论文论著。</p>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-body">
+            <h3 data-i18n="edu_h3">学历背景</h3>
+            <ul class="clean-list">
+              <li data-i18n-html="edu_1"><strong>中国语言学文学硕士</strong>（优异成绩，获颁奖学金），香港理工大学（2006）</li>
+              <li data-i18n-html="edu_2"><strong>成人教育及培训深造文凭</strong>，香港大学专业进修学院（HKU SPACE）（2009）</li>
+              <li data-i18n-html="edu_3"><strong>翻译及中文文学士</strong>（二级荣誉），香港理工大学（2001）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 data-i18n="cert_h3">专业认证与资格</h3>
+            <ul class="clean-list">
+              <li data-i18n-html="cert_1"><strong>教授 AI 素养框架（Teaching the AI Fluency Framework）</strong> — Anthropic（2026 年 11 月颁发）</li>
+              <li data-i18n-html="cert_2"><strong>教育工作者 AI 素养（AI Fluency for Educators）</strong> — Anthropic（2026 年 3 月）</li>
+              <li data-i18n-html="cert_3"><strong>Gemini 认证教育家（Gemini Certified Educator）</strong> — Google for Education（2025 年 9 月）</li>
+              <li data-i18n-html="cert_4"><strong>混合式学习基础（Blended Learning Essentials）</strong> — 利兹大学及伦敦大学学院教育学院（2019）</li>
+              <li data-i18n-html="cert_5"><strong>测评与调解培训（Assessment and Moderation Training）</strong> — Skills International（2019）</li>
+              <li data-i18n-html="cert_6">完成 <strong>SFHEA（高级院士）预备课程</strong>（2019）</li>
+              <li data-i18n-html="cert_7"><strong>DISC 认证行为顾问</strong>（2016）；<strong>注册企业教练（Registered Corporate Coach）</strong>（2011）；<strong>国家企业培训师</strong>（等同 NVQ2）（2011）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <div class="card-body">
+          <h3 data-i18n="pub_h3">精选论著</h3>
+          <ul class="clean-list">
+            <li>Chung, G. (2021). <em>New Challenges from Teachers' Perspectives in VPET During Pandemic.</em> 14th International Symposium on Advances in Technology Education, Finland.</li>
+            <li>Chung, G. (2019). <em>Implementation of MOOC to Facilitate Learning and Teaching in VPET.</em> International Conference on Learning and Teaching in Higher Education, Hong Kong.</li>
+            <li><em>Additional conference papers on gamification and vocational teacher training (2012–2018) available on request.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="contact_h2">联系我们</h2>
+        </div>
+        <a class="top-btn" href="#top" aria-label="Back to top">&uarr; Top</a>
+      </div>
+      <div class="cta-banner">
+        <div>
+          <h2 data-i18n="cta_h2">正在筹划 AI 或学习转型项目？</h2>
+          <p data-i18n="cta_p">于英国及香港提供工作坊、学习设计项目、培训导师课程及领导力教练指导。</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-teal" href="mailto:gloria.chungkm@gmail.com">gloria.chungkm@gmail.com</a>
+          <a class="btn btn-outline" data-i18n="cta_li" href="https://www.linkedin.com/in/gloria-chungkm" target="_blank" rel="noopener noreferrer">在 LinkedIn 私信</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Gloria Kit-Man Chung &bull; Versa Works Company &bull; <a href="mailto:gloria.chungkm@gmail.com">gloria.chungkm@gmail.com</a> &bull; <a href="https://www.linkedin.com/in/gloria-chungkm" target="_blank" rel="noopener noreferrer">linkedin.com/in/gloria-chungkm</a></p>
+    </footer>
+  </div>
+</body>
+</html>
